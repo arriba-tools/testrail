@@ -1486,6 +1486,7 @@ dependencies = [
  "pulldown-cmark",
  "regex",
  "reqwest",
+ "ring",
  "rustls",
  "serde",
  "serde_json",

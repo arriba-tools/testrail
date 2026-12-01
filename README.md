@@ -23,11 +23,38 @@ cargo install --git https://github.com/arriba-tools/testrail
 
 ## Use with Claude
 
+`testrail-arriba --skill` prints a guide written for coding agents: the commands, how TestRail's
+objects relate, and how step results are written in Markdown with inline screenshots. It always
+describes the installed version.
+
+The guide is a skill, served through the flags of the
+[Skillflag](https://github.com/osolmaz/skillflag) convention:
+
+| Command | Prints |
+|---------|--------|
+| `testrail-arriba --skill list` | Each skill's ID and summary, or with `--json` its version and digest too |
+| `testrail-arriba --skill show <ID>` | One skill's `SKILL.md` |
+| `testrail-arriba --skill export <ID>` | One skill's directory as a tar stream |
+
+| Skill | Use |
+|-------|-----|
+| `testrail-arriba` | The guide to the commands, which `--skill` alone prints |
+
+An agent reads a skill with `show`. To install one instead, unpack an export into the agent's
+skills directory, or pipe it to a Skillflag installer:
+
+```
+mkdir -p ~/.claude/skills
+testrail-arriba --skill export testrail-arriba | tar -x -C ~/.claude/skills
+```
+
+An installed copy does not follow the binary, so export it again after an upgrade.
+
 Add this line to `~/.claude/CLAUDE.md` so Claude Code reaches for `testrail-arriba` when a task
 touches TestRail:
 
 ```
-* Use `testrail-arriba` when interacting with TestRail, for plans, runs, tests, cases, attachments, and results with per-step outcomes and inline screenshots. Run `testrail-arriba --help` for the commands.
+* Use `testrail-arriba` when interacting with TestRail, for plans, runs, tests, cases, attachments, and results with per-step outcomes and inline screenshots. Run `testrail-arriba --skill` for a guide to the commands.
 ```
 
 ## Authentication
@@ -127,6 +154,7 @@ name.
 | `--site <SITE>` | TestRail site, as in `acme.testrail.io`, when several logins are stored |
 | `--json` | Print machine-readable JSON |
 | `-y`, `--yes` | Skip confirmation prompts |
+| `--skill [<REQUEST> <ID>]` | Print a guide for AI agents, or the bundled skills with `list`, `show ID`, or `export ID` |
 | `-h`, `--help` | Print help for any command |
 | `-V`, `--version` | Print version information |
 
