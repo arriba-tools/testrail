@@ -82,6 +82,8 @@ pub enum Command {
     Status(StatusCommand),
     /// Call any API endpoint with the same login, such as get_case_fields
     Api(ApiArgs),
+    /// Replace testrail-arriba with its latest release, then export the installed skills again
+    Upgrade(UpgradeArgs),
 }
 
 #[derive(Subcommand)]
@@ -569,6 +571,13 @@ pub struct ApiArgs {
     /// JSON body, @FILE to read one, or - for stdin
     #[arg(short, long, value_name = "JSON")]
     pub data: Option<String>,
+}
+
+#[derive(Args)]
+pub struct UpgradeArgs {
+    /// Only report whether a newer release is out
+    #[arg(long)]
+    pub check: bool,
 }
 
 #[cfg(test)]
