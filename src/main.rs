@@ -22,6 +22,7 @@ mod suite;
 mod test;
 #[cfg(test)]
 mod testing;
+mod upgrade;
 
 use anyhow::Result;
 use clap::error::ErrorKind;
@@ -82,6 +83,8 @@ fn main() -> Result<()> {
     match cli.command {
         // Auth reads and stores logins itself, so it runs without one.
         Command::Auth(cmd) => auth::run(cli.site.as_deref(), cli.json, cli.yes, cmd),
+        // Upgrade reaches only GitHub.
+        Command::Upgrade(args) => upgrade::run(&args, cli.json),
         command => dispatch(&Ctx::new(cli.site.as_deref(), cli.json, cli.yes)?, command),
     }
 }
@@ -89,7 +92,7 @@ fn main() -> Result<()> {
 /// Run a command that reaches TestRail with the login in `ctx`.
 fn dispatch(ctx: &Ctx, command: Command) -> Result<()> {
     match command {
-        Command::Auth(_) => unreachable!("auth runs before a login is read"),
+        Command::Auth(_) | Command::Upgrade(_) => unreachable!("runs before a login is read"),
         Command::Project(cmd) => project::run(ctx, cmd),
         Command::Suite(cmd) => suite::run(ctx, cmd),
         Command::Section(cmd) => section::run(ctx, cmd),

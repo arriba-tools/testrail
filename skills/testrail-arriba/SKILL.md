@@ -137,6 +137,11 @@ testrail-arriba api "get_cases/2&suite_id=1"
 
 `-d` posts a JSON body, from the argument, `@FILE`, or `-` for stdin.
 
+## Upgrade
+
+`testrail-arriba upgrade --check` reports whether a newer release is out. `testrail-arriba upgrade`
+installs it in place and exports the installed skills again. Run it only when the user asks.
+
 ## Gotchas
 
 1. **Results cannot be edited.** TestRail has no update result API, so a second `result add` adds

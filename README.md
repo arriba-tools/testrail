@@ -21,6 +21,10 @@ it on your `PATH`, or build it from source:
 cargo install --git https://github.com/arriba-tools/testrail
 ```
 
+`testrail-arriba upgrade` replaces the binary with the latest release, once it matches the digest
+GitHub publishes for it and runs. It then exports the installed skills again. `--check` only reports
+whether a newer release is out. Set `GH_TOKEN` to lift GitHub's rate limit for anonymous calls.
+
 ## Use with Claude
 
 `testrail-arriba --skill` prints a guide written for coding agents: the commands, how TestRail's
@@ -48,7 +52,8 @@ mkdir -p ~/.claude/skills
 testrail-arriba --skill export testrail-arriba | tar -x -C ~/.claude/skills
 ```
 
-An installed copy does not follow the binary, so export it again after an upgrade.
+An installed copy does not follow the binary. `testrail-arriba upgrade` exports the skills under
+`~/.claude/skills` again, and after any other upgrade, export them again yourself.
 
 Add this line to `~/.claude/CLAUDE.md` so Claude Code reaches for `testrail-arriba` when a task
 touches TestRail:
