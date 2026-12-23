@@ -25,43 +25,6 @@ cargo install --git https://github.com/arriba-tools/testrail
 GitHub publishes for it and runs. It then exports the installed skills again. `--check` only reports
 whether a newer release is out. Set `GH_TOKEN` to lift GitHub's rate limit for anonymous calls.
 
-## Use with Claude
-
-`testrail-arriba --skill` prints a guide written for coding agents: the commands, how TestRail's
-objects relate, and how step results are written in Markdown with inline screenshots. It always
-describes the installed version.
-
-The guide is a skill, served through the flags of the
-[Skillflag](https://github.com/osolmaz/skillflag) convention:
-
-| Command | Prints |
-|---------|--------|
-| `testrail-arriba --skill list` | Each skill's ID and summary, or with `--json` its version and digest too |
-| `testrail-arriba --skill show <ID>` | One skill's `SKILL.md` |
-| `testrail-arriba --skill export <ID>` | One skill's directory as a tar stream |
-
-| Skill | Use |
-|-------|-----|
-| `testrail-arriba` | The guide to the commands, which `--skill` alone prints |
-
-An agent reads a skill with `show`. To install one instead, unpack an export into the agent's
-skills directory, or pipe it to a Skillflag installer:
-
-```
-mkdir -p ~/.claude/skills
-testrail-arriba --skill export testrail-arriba | tar -x -C ~/.claude/skills
-```
-
-An installed copy does not follow the binary. `testrail-arriba upgrade` exports the skills under
-`~/.claude/skills` again, and after any other upgrade, export them again yourself.
-
-Add this line to `~/.claude/CLAUDE.md` so Claude Code reaches for `testrail-arriba` when a task
-touches TestRail:
-
-```
-* Use `testrail-arriba` when interacting with TestRail, for plans, runs, tests, cases, attachments, and results with per-step outcomes and inline screenshots. Run `testrail-arriba --skill` for a guide to the commands.
-```
-
 ## Authentication
 
 The login comes from the environment when it is set, and from the one `auth login` stored otherwise.
@@ -228,6 +191,43 @@ Call the REST API yourself with the same login:
 ```
 curl -H "$(testrail-arriba auth token --header)" -H "Content-Type: application/json" \
     "https://acme.testrail.io/index.php?/api/v2/get_case_fields"
+```
+
+## Use with Claude
+
+`testrail-arriba --skill` prints a guide written for coding agents: the commands, how TestRail's
+objects relate, and how step results are written in Markdown with inline screenshots. It always
+describes the installed version.
+
+The guide is a skill, served through the flags of the
+[Skillflag](https://github.com/osolmaz/skillflag) convention:
+
+| Command | Prints |
+|---------|--------|
+| `testrail-arriba --skill list` | Each skill's ID and summary, or with `--json` its version and digest too |
+| `testrail-arriba --skill show <ID>` | One skill's `SKILL.md` |
+| `testrail-arriba --skill export <ID>` | One skill's directory as a tar stream |
+
+| Skill | Use |
+|-------|-----|
+| `testrail-arriba` | The guide to the commands, which `--skill` alone prints |
+
+An agent reads a skill with `show`. To install one instead, unpack an export into the agent's
+skills directory, or pipe it to a Skillflag installer:
+
+```
+mkdir -p ~/.claude/skills
+testrail-arriba --skill export testrail-arriba | tar -x -C ~/.claude/skills
+```
+
+An installed copy does not follow the binary. `testrail-arriba upgrade` exports the skills under
+`~/.claude/skills` again, and after any other upgrade, export them again yourself.
+
+Add this line to `~/.claude/CLAUDE.md` so Claude Code reaches for `testrail-arriba` when a task
+touches TestRail:
+
+```
+* Use `testrail-arriba` when interacting with TestRail, for plans, runs, tests, cases, attachments, and results with per-step outcomes and inline screenshots. Run `testrail-arriba --skill` for a guide to the commands.
 ```
 
 ## Development
